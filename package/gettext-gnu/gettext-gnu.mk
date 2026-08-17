@@ -99,5 +99,11 @@ endef
 
 HOST_GETTEXT_GNU_POST_INSTALL_HOOKS += HOST_GETTEXT_GNU_ADD_ABOUT_NLS
 
+# GCC 15: `char *getcwd ();` now means 0 args → conflicting with unistd.h
+define HOST_GETTEXT_GNU_FIX_GCC15
+	$(SED) 's/char \*getcwd ();/char *getcwd (char *, size_t);/' $(@D)/gettext-runtime/intl/dcigettext.c
+endef
+HOST_GETTEXT_GNU_POST_PATCH_HOOKS += HOST_GETTEXT_GNU_FIX_GCC15
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))
