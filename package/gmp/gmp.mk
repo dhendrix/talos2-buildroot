@@ -29,5 +29,11 @@ else
 GMP_CONF_OPTS += --disable-cxx
 endif
 
+# GCC 15: void g(){} treated as zero-arg function, causing "too many arguments"
+define HOST_GMP_FIX_GCC15
+	$(SED) 's/void g(){}/void g(...){}/g' $(@D)/configure
+endef
+HOST_GMP_POST_PATCH_HOOKS = HOST_GMP_FIX_GCC15
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))
