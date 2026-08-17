@@ -1,0 +1,11 @@
+--- a/squashfs-tools/mksquashfs.c	2021-07-22 13:11:24.000000000 -0700
++++ b/squashfs-tools/mksquashfs.c	2026-08-11 22:48:32.282915621 -0700
+@@ -440,7 +440,7 @@
+ }
+ 
+ 
+-void sighandler()
++void sighandler(int sig)
+ {
+ 	EXIT_MKSQUASHFS();
+ }

@@ -1,0 +1,11 @@
+--- a/squashfs-tools/progressbar.c
++++ b/squashfs-tools/progressbar.c
+@@ -58,7 +58,7 @@
+ 	return 1;
+ }
+ 
+-static void sigwinch_handler()
++static void sigwinch_handler(int sig)
+ {
+ 	columns = get_columns();
+ }
