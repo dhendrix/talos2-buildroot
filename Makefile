@@ -274,6 +274,7 @@ endif
 # kconfig uses CONFIG_SHELL
 CONFIG_SHELL := $(SHELL)
 
+export PERL5LIB=/home/user/perl5/lib/perl5
 export SHELL CONFIG_SHELL Q KBUILD_VERBOSE
 
 ifndef HOSTAR
