@@ -1,0 +1,11 @@
+--- a/squashfs-tools/reader.c
++++ b/squashfs-tools/reader.c
+@@ -47,7 +47,7 @@
+ 	return 0;
+ }
+ 
+-static void sigalrm_handler()
++static void sigalrm_handler(int sig)
+ {
+ 	signal(SIGALRM, sigalrm_handler);
+ 	rotate = (rotate + 1) % 4;

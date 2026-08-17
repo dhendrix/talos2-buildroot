@@ -1,0 +1,20 @@
+--- a/squashfs-tools/unsquashfs.c	2021-07-22 13:11:24.000000000 -0700
++++ b/squashfs-tools/unsquashfs.c	2026-08-11 22:48:32.279915621 -0700
+@@ -145,7 +145,7 @@
+ 
+ #define MAX_LINE 16384
+ 
+-void sigwinch_handler()
++void sigwinch_handler(int sig)
+ {
+ 	struct winsize winsize;
+ 
+@@ -159,7 +159,7 @@
+ }
+ 
+ 
+-void sigalrm_handler()
++void sigalrm_handler(int sig)
+ {
+ 	rotate = (rotate + 1) % 4;
+ }
