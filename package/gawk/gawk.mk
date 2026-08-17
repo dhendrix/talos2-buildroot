@@ -33,6 +33,11 @@ endif
 
 HOST_GAWK_CONF_OPTS = --without-readline --without-mpfr
 
+define HOST_GAWK_FIX_IO
+	$(SED) 's/( ssize_t(\*)() )/(ssize_t(*)(int, void *, size_t))/g' $(@D)/io.c
+endef
+HOST_GAWK_POST_CONFIGURE_HOOKS = HOST_GAWK_FIX_IO
+
 define GAWK_CREATE_SYMLINK
 	ln -sf gawk $(TARGET_DIR)/usr/bin/awk
 endef
